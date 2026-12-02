@@ -8901,7 +8901,7 @@ function isFilterField(name) {
 }
 
 // src/unifi-network-map.ts
-var CARD_VERSION = "0.5.14";
+var CARD_VERSION = "0.5.15";
 customElements.define("unifi-network-map", UnifiNetworkMapCard);
 customElements.define("unifi-network-map-editor", UnifiNetworkMapEditor);
 window.customCards = window.customCards || [];
