@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.15] - 2026-12-02
+
+### Changed
+- Bumped the bundled DOMPurify from 3.4.17 to 3.4.18, which fixes a `SAFE_FOR_TEMPLATES` sanitizer bypass and drops several attribute names from its SVG tag allow-list
+
 ### Fixed
 - The card loaded the map and its data with the browser's cached access token, which Home Assistant only refreshes on demand. In a tab left open for more than 30 minutes that token has expired, so opening the map dashboard sent two requests HA rejected: each was logged as "Login attempt or request with invalid authentication", and the card showed "Failed to load SVG (HTTP 401)". With a failed-login threshold configured in HA's HTTP settings, this could get the user's own IP address banned. The card now sends these requests through Home Assistant's own authenticated fetch, which refreshes an expired token first (#332)
 
@@ -416,7 +421,8 @@ The upcoming 0.2 release will have some major new features.
 ## [0.1.0] - 2026-01-17
 - Initial public release.
 
-[Unreleased]: https://github.com/merlijntishauser/unifi-network-maps-ha/compare/v0.5.14...HEAD
+[Unreleased]: https://github.com/merlijntishauser/unifi-network-maps-ha/compare/v0.5.15...HEAD
+[0.5.15]: https://github.com/merlijntishauser/unifi-network-maps-ha/releases/tag/v0.5.15
 [0.5.14]: https://github.com/merlijntishauser/unifi-network-maps-ha/releases/tag/v0.5.14
 [0.5.13]: https://github.com/merlijntishauser/unifi-network-maps-ha/releases/tag/v0.5.13
 [0.5.12]: https://github.com/merlijntishauser/unifi-network-maps-ha/releases/tag/v0.5.12
