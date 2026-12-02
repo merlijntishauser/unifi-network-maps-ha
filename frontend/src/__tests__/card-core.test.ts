@@ -329,6 +329,27 @@ describe("unifi-network-map card core", () => {
     expect(element.innerHTML).toContain("<svg");
   });
 
+  it("loads the svg through hass.fetchWithAuth when HA provides it", async () => {
+    const globalFetch = jest.fn();
+    (globalThis as { fetch?: typeof fetch }).fetch = globalFetch;
+    const hassFetch = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve("<svg></svg>"),
+      headers: { get: () => null },
+    });
+    const element = document.createElement("unifi-network-map") as ConfigurableCard;
+    element.hass = { auth: { data: { access_token: "token" } }, fetchWithAuth: hassFetch };
+    element.setConfig({ svg_url: "/map.svg" });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(hassFetch).toHaveBeenCalledWith(
+      "/map.svg",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
+    expect(globalFetch).not.toHaveBeenCalled();
+    expect(element.innerHTML).toContain("<svg");
+  });
+
   it("renders SVG fetch error state", async () => {
     const fetchMock = jest.fn().mockResolvedValue({
       ok: false,

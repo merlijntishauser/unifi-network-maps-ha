@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The card loaded the map and its data with the browser's cached access token, which Home Assistant only refreshes on demand. In a tab left open for more than 30 minutes that token has expired, so opening the map dashboard sent two requests HA rejected: each was logged as "Login attempt or request with invalid authentication", and the card showed "Failed to load SVG (HTTP 401)". With a failed-login threshold configured in HA's HTTP settings, this could get the user's own IP address banned. The card now sends these requests through Home Assistant's own authenticated fetch, which refreshes an expired token first (#332)
+
 ## [0.5.14] - 2026-11-12
 
 ### Added

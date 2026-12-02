@@ -16,6 +16,7 @@ export type ConfigurableCard = HTMLElement & {
         access_token?: string;
       };
     };
+    fetchWithAuth?: (path: string, init?: RequestInit) => Promise<Response>;
   };
 };
 

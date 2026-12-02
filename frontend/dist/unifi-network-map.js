@@ -4196,15 +4196,12 @@ function getNodeModel2(payload, nodeId) {
 
 // src/card/data/auth.ts
 var MISSING_AUTH_ERROR = "Missing auth token";
-async function fetchWithAuth(url, token, signal, parseResponse) {
+async function fetchWithAuth(url, token, signal, parseResponse, hassFetch) {
   if (!token) {
     return { error: MISSING_AUTH_ERROR };
   }
   try {
-    const response = await fetch(url, {
-      headers: { Authorization: `Bearer ${token}` },
-      signal
-    });
+    const response = await sendAuthenticated(url, token, signal, hassFetch);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
@@ -4216,6 +4213,15 @@ async function fetchWithAuth(url, token, signal, parseResponse) {
     const message = err instanceof Error ? err.message : String(err);
     return { error: message };
   }
+}
+function sendAuthenticated(url, token, signal, hassFetch) {
+  if (hassFetch) {
+    return hassFetch(url, { signal });
+  }
+  return fetch(url, {
+    headers: { Authorization: `Bearer ${token}` },
+    signal
+  });
 }
 
 // src/card/shared/feedback.ts
@@ -7635,7 +7641,8 @@ var UnifiNetworkMapCard = class extends HTMLElement {
     return this._hass?.auth?.data?.access_token;
   }
   async _fetchWithAuth(url, signal, parseResponse) {
-    return fetchWithAuth(url, this._getAuthToken(), signal, parseResponse);
+    const hassFetch = this._hass?.fetchWithAuth?.bind(this._hass);
+    return fetchWithAuth(url, this._getAuthToken(), signal, parseResponse, hassFetch);
   }
   _render() {
     const theme = this._config?.theme ?? "dark";

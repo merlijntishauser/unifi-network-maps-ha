@@ -263,7 +263,8 @@ export class UnifiNetworkMapCard extends HTMLElement {
     signal: AbortSignal,
     parseResponse: (response: Response) => Promise<T>,
   ): Promise<{ data: T } | { error: string } | { aborted: true }> {
-    return fetchWithAuth(url, this._getAuthToken(), signal, parseResponse);
+    const hassFetch = this._hass?.fetchWithAuth?.bind(this._hass);
+    return fetchWithAuth(url, this._getAuthToken(), signal, parseResponse, hassFetch);
   }
 
   private _render() {

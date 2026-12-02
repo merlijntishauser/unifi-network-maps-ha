@@ -16,6 +16,7 @@ export type Hass = {
   };
   callWS?: <T>(msg: Record<string, unknown>) => Promise<T>;
   connection?: HassConnection;
+  fetchWithAuth?: (path: string, init?: RequestInit) => Promise<Response>;
 };
 
 export type CardConfig = {
